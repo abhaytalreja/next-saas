@@ -1,3 +1,5 @@
 export * from './pricing-service'
+export * from './enhanced-pricing-service'
+export * from './pricing-config-manager'
 export * from './industry-pricing'
 export * from './checkout-builder'

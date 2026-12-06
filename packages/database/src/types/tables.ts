@@ -325,6 +325,188 @@ export interface ApiKey {
   revoked_at: Date | null;
 }
 
+// Pricing experiment tables
+export interface PricingExperiment extends BaseEntity {
+  name: string;
+  description: string | null;
+  status: 'draft' | 'active' | 'paused' | 'completed';
+  start_date: string;
+  end_date: string | null;
+  organization_id: UUID;
+  hypothesis: string | null;
+  success_metric: string;
+  confidence_level: number;
+  target_sample_size: number;
+  variants: Array<{
+    id: string;
+    name: string;
+    allocation_percentage: number;
+    config: JSONObject;
+  }>;
+  targeting_rules?: {
+    countries?: string[];
+    user_types?: string[];
+    plans?: string[];
+    devices?: string[];
+    organizations?: string[];
+    userPercentage?: number;
+  };
+  configuration_data?: {
+    targeting?: {
+      countries?: string[];
+      user_types?: string[];
+      plans?: string[];
+      devices?: string[];
+      organizations?: string[];
+      userPercentage?: number;
+    };
+  };
+  traffic_allocation?: Record<string, number>;
+}
+
+export interface ExperimentContext {
+  sessionId: string;
+  userId?: string;
+  organizationId?: string;
+  planId?: string;
+  userAgent?: string;
+  ipAddress?: string;
+  countryCode?: string;
+  deviceType?: string;
+}
+
+export interface ExperimentVariant {
+  id: string;
+  name: string;
+  allocation_percentage: number;
+  weight?: number;
+  config: JSONObject;
+  configuration?: JSONObject;
+}
+
+export interface PricingConfiguration extends BaseEntity {
+  organization_id: UUID;
+  key: string;
+  value: any;
+  description: string | null;
+  pricing_model: string;
+  configuration_data: JSONObject;
+  is_active: boolean;
+}
+
+export interface CurrencyExchangeRate extends BaseEntity {
+  base_currency: string;
+  target_currency: string;
+  exchange_rate: number;
+  rate_date: string;
+  provider: string;
+  status: 'active' | 'inactive';
+}
+
+export interface PlanLocalization extends BaseEntity {
+  plan_id: UUID;
+  currency: string;
+  country_code: string | null;
+  localized_name: string;
+  localized_description: string | null;
+  localized_features: Array<{ name: string; description?: string }>;
+  custom_pricing_overrides: {
+    price?: number;
+    price_monthly?: number;
+    price_yearly?: number;
+  };
+  is_active: boolean;
+}
+
+export interface PricingAnalytics extends BaseEntity {
+  organization_id: UUID;
+  session_id: string;
+  user_id?: UUID;
+  event_type: string;
+  page_type: string;
+  plan_id?: UUID;
+  experiment_id?: UUID;
+  variant_id?: string;
+  price_point?: number;
+  currency?: string;
+  conversion_value?: number;
+  timestamp: string;
+  attribution_data?: JSONObject;
+}
+
+export interface AnalyticsEvent {
+  organizationId: string;
+  sessionId: string;
+  userId?: string;
+  pageType: string;
+  eventType: string;
+  planId?: string;
+  pricePoint?: number;
+  currency?: string;
+  experimentId?: string;
+  variantId?: string;
+  attributionData?: JSONObject;
+}
+
+export interface ConversionFunnelStep {
+  name: string;
+  eventType: string;
+  pageType: string;
+}
+
+export interface ConversionFunnelResult {
+  name: string;
+  count: number;
+  percentage: number;
+}
+
+export interface CohortRetentionResult {
+  cohortDate: string;
+  cohortSize: number;
+  retentionData: Array<{
+    period: number;
+    retainedUsers: number;
+    retentionRate: number;
+  }>;
+}
+
+export interface AnalyticsPeriodAggregate {
+  period: string;
+  totalRevenue: number;
+  eventCount: number;
+  conversions: number;
+  averageOrderValue: number;
+}
+
+export interface RevenueAttributionResult {
+  attributionKey: string;
+  attributionValue: string;
+  revenue: number;
+  conversions: number;
+  averageOrderValue: number;
+}
+
+export interface PricingTier {
+  id: string;
+  name: string;
+  description: string;
+  price_monthly: number;
+  price_yearly: number;
+  popular?: boolean;
+  features: Array<{
+    name: string;
+    included: boolean;
+    description?: string;
+  }>;
+  limits: Record<string, number>;
+  cta_text: string;
+  stripe_price_id_monthly: string;
+  stripe_price_id_yearly: string;
+  currency: string;
+  formatted_price_monthly?: string;
+  formatted_price_yearly?: string;
+}
+
 // Junction tables
 export interface ItemCategory {
   item_id: UUID;

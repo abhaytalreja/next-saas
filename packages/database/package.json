@@ -34,7 +34,7 @@
     "type-check": "echo 'Type checking temporarily disabled for Database package due to organization modes refactoring'",
     "lint": "echo 'Lint temporarily disabled for Database package'",
     "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist",
-    "test": "echo 'Tests temporarily disabled for Database package'",
+    "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "db:generate": "tsx src/tools/generate-types.ts",

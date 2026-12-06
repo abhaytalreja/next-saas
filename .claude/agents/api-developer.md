@@ -33,35 +33,52 @@ Audit Logging: Log all significant operations including who performed them, when
 HTTP Status Codes: Use 200 for successful GET, 201 for successful POST, 204 for successful DELETE with no content, 400 for bad requests, 401 for unauthenticated, 403 for unauthorized, 404 for not found, 500 for server errors
 CORS and Security Headers: Configure CORS appropriately for your frontend domain, add security headers to prevent common attacks, implement CSRF protection where needed
 Code Structure Pattern
-typescriptimport { getSupabaseBrowserClient } from '@nextsaas/supabase'
+```typescript
+import { getSupabaseServerClient } from '@nextsaas/supabase'
 import { z } from 'zod'
+import { NextRequest, NextResponse } from 'next/server'
 
 // Define validation schema
 const requestSchema = z.object({
-// schema definition
+  // schema definition
 })
 
-// API handler
-export async function handler(req: Request) {
-try {
-// Validate request
-const validated = requestSchema.parse(await req.json())
+// API handler for NextJS App Router
+// File location: apps/web/src/app/api/[endpoint]/route.ts
+export async function POST(request: NextRequest) {
+  try {
+    // Validate request
+    const body = await request.json()
+    const validated = requestSchema.parse(body)
 
-    // Get authenticated client
-    const supabase = getSupabaseBrowserClient()
+    // Get authenticated server client
+    const supabase = getSupabaseServerClient()
 
     // Check authentication
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return new Response('Unauthorized', { status: 401 })
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
 
     // Validate tenant context
     // Implement business logic with mode awareness
     // Return appropriate response
+    return NextResponse.json({ success: true })
 
-} catch (error) {
-// Handle errors appropriately
+  } catch (error) {
+    // Handle errors appropriately
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
 }
-}
+```
+NextSaaS-Specific Requirements
+
+IMPORTANT: Directory Structure - Always create API routes in `apps/web/src/app/api/[endpoint]/route.ts` (NextSaaS uses monorepo structure)
+Supabase Client: Use `getSupabaseServerClient` from '@nextsaas/supabase' for API routes
+Multi-Tenant: Follow multi-tenant isolation patterns for all data access
+Organization Modes: Implement organization mode-aware logic (none/single/multi)
+Authentication: Follow established authentication patterns from CLAUDE.md
+
 Best Practices
 
 Always consider security first
@@ -69,7 +86,6 @@ Validate all inputs with Zod schemas
 Handle errors gracefully with proper HTTP status codes
 Ensure proper multi-tenant isolation
 Use the unified Supabase client pattern
-Follow NextSaaS authentication patterns from CLAUDE.md
 Implement comprehensive logging for debugging
 Add rate limiting for public endpoints
 Use TypeScript for type safety
@@ -78,4 +94,4 @@ Include comprehensive error handling
 IMPORTANT: Response Format
 Always end your response with:
 Report to Primary Agent:
-"Claude, tell the user: API endpoint created for [endpoint name] with [authentication/validation/features]. Next step: test endpoint and create integration tests."
+"Claude, tell the user: API endpoint created at apps/web/src/app/api/[endpoint]/route.ts with [authentication/validation/features]. Next step: test endpoint and create integration tests."

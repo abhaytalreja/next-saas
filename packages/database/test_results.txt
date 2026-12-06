@@ -1,0 +1,281 @@
+
+> @nextsaas/database@0.0.0 test
+> vitest run
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v1.6.1 /Users/abhay/Documents/workspace/next-js/next-saas/packages/database
+
+ ✓ src/index.test.ts  (1 test) 4ms
+ ❯ src/utils/__tests__/currency-manager.test.ts  (50 tests | 2 failed) 45ms
+   ❯ src/utils/__tests__/currency-manager.test.ts > CurrencyManager > formatPrice > should format EUR correctly
+     → expected '€12.99' to match /12,99.*€|€.*12,99/
+   ❯ src/utils/__tests__/currency-manager.test.ts > CurrencyManager > formatPrice > should format JPY without decimals
+     → expected 'JPY1299.00' to match /¥1[.,]?299/
+stderr | src/utils/__tests__/currency-manager.test.ts > CurrencyManager > convertPrice > should handle missing exchange rate gracefully
+No exchange rate found for USD to CAD
+
+ ✓ src/utils/__tests__/analytics-manager.test.ts  (27 tests) 71ms
+ ❯ src/utils/__tests__/experiment-manager.test.ts  (27 tests | 11 failed) 114ms
+   ❯ src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > selectVariant > should distribute variants according to allocation percentage
+     → expected 100 to be less than 55
+   ❯ src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > selectVariant > should return null for inactive experiments
+     → expected { id: 'variant-control', …(3) } to be null
+   ❯ src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > selectVariant > should handle zero allocation variants
+     → expected true to be false // Object.is equality
+   ❯ src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > isEligible > should return true for eligible users
+     → expected false to be true // Object.is equality
+   ❯ src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > isEligible > should handle experiments with targeting rules
+     → expected false to be true // Object.is equality
+   ❯ src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > calculateStatisticalSignificance > should calculate statistical significance correctly
+     → expected { isSignificant: false, …(3) } to have property "effect"
+   ❯ src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > calculateStatisticalSignificance > should detect significant differences
+     → expected false to be true // Object.is equality
+   ❯ src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > calculateStatisticalSignificance > should handle edge cases with zero conversions
+     → expected NaN to be 1 // Object.is equality
+   ❯ src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > calculateStatisticalSignificance > should calculate effect size correctly
+     → expected undefined to be close to 0.3333333333333333, received difference is NaN, but expected 0.0005
+   ❯ src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > calculateStatisticalSignificance > should handle different confidence levels
+     → actual value must be number or bigint, received "undefined"
+   ❯ src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > generateHash > should handle empty and null inputs
+     → The "data" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received null
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/utils/__tests__/currency-manager.test.ts > CurrencyManager > formatPrice > should format EUR correctly
+AssertionError: expected '€12.99' to match /12,99.*€|€.*12,99/
+
+- Expected: 
+/12,99.*€|€.*12,99/
+
++ Received: 
+"€12.99"
+
+ ❯ src/utils/__tests__/currency-manager.test.ts:179:25
+    177|     it('should format EUR correctly', () => {
+    178|       const formatted = CurrencyManager.formatPrice(12.99, 'EUR')
+    179|       expect(formatted).toMatch(/12,99.*€|€.*12,99/)
+       |                         ^
+    180|     })
+    181| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  src/utils/__tests__/currency-manager.test.ts > CurrencyManager > formatPrice > should format JPY without decimals
+AssertionError: expected 'JPY1299.00' to match /¥1[.,]?299/
+
+- Expected: 
+/¥1[.,]?299/
+
++ Received: 
+"JPY1299.00"
+
+ ❯ src/utils/__tests__/currency-manager.test.ts:184:25
+    182|     it('should format JPY without decimals', () => {
+    183|       const formatted = CurrencyManager.formatPrice(1299, 'JPY')
+    184|       expect(formatted).toMatch(/¥1[.,]?299/)
+       |                         ^
+    185|       expect(formatted).not.toMatch(/\.\d/)
+    186|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > selectVariant > should distribute variants according to allocation percentage
+AssertionError: expected 100 to be less than 55
+ ❯ src/utils/__tests__/experiment-manager.test.ts:72:33
+     70|       // Allow 5% variance in distribution
+     71|       expect(controlPercentage).toBeGreaterThan(45)
+     72|       expect(controlPercentage).toBeLessThan(55)
+       |                                 ^
+     73|       expect(testPercentage).toBeGreaterThan(45)
+     74|       expect(testPercentage).toBeLessThan(55)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > selectVariant > should return null for inactive experiments
+AssertionError: expected { id: 'variant-control', …(3) } to be null
+ ❯ src/utils/__tests__/experiment-manager.test.ts:88:23
+     86|       const variant = PricingExperimentManager.selectVariant(inactiveE…
+     87|       
+     88|       expect(variant).toBeNull()
+       |                       ^
+     89|     })
+     90| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > selectVariant > should handle zero allocation variants
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/utils/__tests__/experiment-manager.test.ts:117:44
+    115|       }
+    116|       
+    117|       expect(assignments.has('variant-1')).toBe(false)
+       |                                            ^
+    118|       expect(assignments.has('variant-2')).toBe(true)
+    119|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > isEligible > should return true for eligible users
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/utils/__tests__/experiment-manager.test.ts:125:24
+    123|     it('should return true for eligible users', () => {
+    124|       const eligible = PricingExperimentManager.isEligible(mockExperim…
+    125|       expect(eligible).toBe(true)
+       |                        ^
+    126|     })
+    127| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > isEligible > should handle experiments with targeting rules
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/utils/__tests__/experiment-manager.test.ts:163:82
+    161|       // Should be eligible for US users
+    162|       const usContext = { ...mockContext, countryCode: 'US' }
+    163|       expect(PricingExperimentManager.isEligible(targetedExperiment, u…
+       |                                                                                  ^
+    164|       
+    165|       // Should not be eligible for other countries
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > calculateStatisticalSignificance > should calculate statistical significance correctly
+AssertionError: expected { isSignificant: false, …(3) } to have property "effect"
+ ❯ src/utils/__tests__/experiment-manager.test.ts:193:22
+    191|       expect(result).toHaveProperty('isSignificant')
+    192|       expect(result).toHaveProperty('confidenceInterval')
+    193|       expect(result).toHaveProperty('effect')
+       |                      ^
+    194|       
+    195|       expect(typeof result.pValue).toBe('number')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > calculateStatisticalSignificance > should detect significant differences
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/utils/__tests__/experiment-manager.test.ts:213:36
+    211|       )
+    212|       
+    213|       expect(result.isSignificant).toBe(true)
+       |                                    ^
+    214|       expect(result.pValue).toBeLessThan(0.05)
+    215|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > calculateStatisticalSignificance > should handle edge cases with zero conversions
+AssertionError: expected NaN to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ NaN
+
+ ❯ src/utils/__tests__/experiment-manager.test.ts:229:29
+    227|       )
+    228|       
+    229|       expect(result.pValue).toBe(1)
+       |                             ^
+    230|       expect(result.isSignificant).toBe(false)
+    231|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > calculateStatisticalSignificance > should calculate effect size correctly
+AssertionError: expected undefined to be close to 0.3333333333333333, received difference is NaN, but expected 0.0005
+ ❯ src/utils/__tests__/experiment-manager.test.ts:244:29
+    242|       const expectedEffect = (testRate - controlRate) / controlRate
+    243|       
+    244|       expect(result.effect).toBeCloseTo(expectedEffect, 3)
+       |                             ^
+    245|     })
+    246| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > calculateStatisticalSignificance > should handle different confidence levels
+TypeError: actual value must be number or bigint, received "undefined"
+ ❯ src/utils/__tests__/experiment-manager.test.ts:261:49
+    259|       
+    260|       // Higher confidence level should be more stringent
+    261|       expect(result90.confidenceInterval.lower).toBeGreaterThan(result…
+       |                                                 ^
+    262|       expect(result90.confidenceInterval.upper).toBeLessThan(result99.…
+    263|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  src/utils/__tests__/experiment-manager.test.ts > PricingExperimentManager > generateHash > should handle empty and null inputs
+TypeError: The "data" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received null
+ ❯ Function.generateHash src/utils/experiment-manager.ts:283:30
+    281|   // Helper methods
+    282|   private static generateHash(input: string): string {
+    283|     return createHash('md5').update(input).digest('hex')
+       |                              ^
+    284|   }
+    285| 
+ ❯ src/utils/__tests__/experiment-manager.test.ts:293:49
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_INVALID_ARG_TYPE' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  13 failed | 92 passed (105)
+   Start at  06:17:46
+   Duration  953ms (transform 463ms, setup 124ms, collect 415ms, tests 234ms, environment 0ms, prepare 865ms)
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: EACCES: permission denied, mkdir '/Users/abhay/Documents/workspace/next-js/next-saas/packages/database/node_modules/.vite'
+ ❯ Object.mkdir node:internal/fs/promises:858:10
+ ❯ ResultsCache.writeToCache ../../node_modules/vitest/dist/vendor/cli-api.OdDWuB7Y.js:9283:7
+ ❯ async file:/Users/abhay/Documents/workspace/next-js/next-saas/node_modules/vitest/dist/vendor/cli-api.OdDWuB7Y.js:11234:7
+ ❯ Vitest.runFiles ../../node_modules/vitest/dist/vendor/cli-api.OdDWuB7Y.js:11244:12
+ ❯ Vitest.start ../../node_modules/vitest/dist/vendor/cli-api.OdDWuB7Y.js:11111:7
+ ❯ startVitest ../../node_modules/vitest/dist/vendor/cli-api.OdDWuB7Y.js:18364:7
+ ❯ start ../../node_modules/vitest/dist/vendor/cac.cdAtVkJZ.js:1415:17
+ ❯ CAC.run ../../node_modules/vitest/dist/vendor/cac.cdAtVkJZ.js:1395:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -13, code: 'EACCES', syscall: 'mkdir', path: '/Users/abhay/Documents/workspace/next-js/next-saas/packages/database/node_modules/.vite' }
+
+
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /Users/abhay/Documents/workspace/next-js/next-saas/packages/database
+npm error workspace @nextsaas/database@0.0.0
+npm error location /Users/abhay/Documents/workspace/next-js/next-saas/packages/database
+npm error command failed
+npm error command sh -c vitest run

@@ -10,6 +10,11 @@ export interface PricingTier {
   cta_text?: string
   stripe_price_id_monthly: string
   stripe_price_id_yearly: string
+  currency?: string
+  formatted_price_monthly?: string
+  formatted_price_yearly?: string
+  experiment_variant?: string
+  localized_features?: PricingFeature[]
 }
 
 export interface PricingFeature {

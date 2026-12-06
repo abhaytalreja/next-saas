@@ -3,6 +3,8 @@ export * from './stripe'
 export * from './usage'
 export * from './pricing'
 export * from './gating'
+export * from './experiments'
+export * from './analytics'
 
 // Components
 export * from './components'

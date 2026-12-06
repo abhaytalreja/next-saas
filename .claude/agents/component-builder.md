@@ -40,13 +40,20 @@ Optimize re-renders with useMemo and useCallback
 Implement virtual scrolling for long lists
 Use CSS transforms for animations instead of layout properties
 
-Critical Import Pattern
-typescript// ✅ Always use these imports
+Critical Import Pattern & Directory Structure
+```typescript
+// ✅ Always use these imports
 import { getSupabaseBrowserClient } from '@nextsaas/supabase'
 import { useProfileMode } from '@nextsaas/features'
 
 // ❌ Never use direct imports
 import { createClient } from '@supabase/supabase-js'
+```
+
+IMPORTANT: Directory Structure - Create components in the appropriate location:
+- App-specific components: `apps/web/src/components/[feature]/ComponentName.tsx`
+- Shared UI components: `packages/ui/src/components/ComponentName.tsx`
+- Feature components: `packages/[feature]/src/components/ComponentName.tsx`
 Component Template Structure
 typescriptimport React from 'react'
 import { cn } from '@nextsaas/ui/utils'

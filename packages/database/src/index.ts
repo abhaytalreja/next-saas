@@ -41,5 +41,17 @@ export type {
 // Re-export legacy schemas for compatibility
 export * from './schemas';
 
+// Experiment management utilities
+export * from './utils/experiment-manager';
+
+// Analytics utilities
+export * from './utils/analytics-manager';
+
+// Pricing system utilities
+export * from './utils/currency-manager';
+export * from './utils/pricing-analytics-manager';
+export * from './utils/pricing-configuration-manager';
+export * from './utils/plan-localization-manager';
+
 // Organization mode hooks
 // export * from './hooks/use-organization'; // Temporarily disabled due to type issues
